@@ -35,7 +35,7 @@ class PatientResponse(PatientCreate):
 
 app=FastAPI(title="CRUD using FastAPI and sqlite ")
 
-@app.get('/')
+@app.get('/',include_in_schema=False)
 def home():
     return {"Message":"Performing CRUD Operations using FastAPI on sqlite Database using sqlalchemy"}
 
@@ -63,6 +63,38 @@ def add_patient(patient:PatientCreate,db:Session=Depends(get_db)):
     return new_patient
 
 # 3)update
+
+@app.put('/api/update/{patient_id}',status_code=200)
+def update_patient(patient_id:int,patient:PatientCreate,db:Session=Depends(get_db)):
+    user=db.query(User).filter(User.id==patient_id).first()
+
+    if not user:
+        raise HTTPException(status_code=404,detail=f"Patient with {patient_id} ID, not Found")
+
+    user.name=patient.name
+    user.email=patient.email
+    user.phone=patient.phone
+    user.age=patient.age
+    user.gender=patient.gender
+    user.address=patient.address
+    user.height=patient.height
+    user.weight=patient.weight
+    user.bmi=patient.bmi
+    user.medical_condition=patient.medical_condition
+
+
+    db.commit()
+    db.refresh(user)
+
+
+    return {
+            "message":"Patient Updated",
+            "patient":user
+            }
+
+    
+
+
 # 4)delete
 
 
