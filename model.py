@@ -1,4 +1,4 @@
-from sqlalchemy import create_engine,Column,Integer,String,CheckConstraint
+from sqlalchemy import create_engine,Column,Integer,String,CheckConstraint,Float
 from sqlalchemy.orm import sessionmaker,declarative_base
 
 
@@ -15,7 +15,16 @@ class User(Base):
     id=Column(Integer,primary_key=True,index=True)
     name=Column(String,nullable=False)
     email=Column(String,nullable=False,unique=True)
-    Age=Column(Integer,CheckConstraint("age>0"),nullable=False)
+    phone=Column(String,nullable=False)
+    age=Column(Integer,CheckConstraint("age>=0"),nullable=False)
+    gender=Column(String,nullable=False)
+    address=Column(String,nullable=False)
+    height=Column(Float,nullable=False)
+    weight=Column(Float,nullable=False)
+    bmi=Column(Float)
+    medical_condition=Column(String)
+    
+
 
 
 
