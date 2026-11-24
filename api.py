@@ -82,6 +82,14 @@ def update_patient(patient_id:int,patient:PatientCreate,db:Session=Depends(get_d
     user.bmi=patient.bmi
     user.medical_condition=patient.medical_condition
 
+    #  instead of above manual update we can use the below logic
+    ''' 
+    
+        for key, value in patient.model_dump().items():
+            setattr(user, key, value) 
+        
+        '''
+
 
     db.commit()
     db.refresh(user)
@@ -91,9 +99,6 @@ def update_patient(patient_id:int,patient:PatientCreate,db:Session=Depends(get_d
             "message":"Patient Updated",
             "patient":user
             }
-
-    
-
 
 # 4)delete
 
