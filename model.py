@@ -1,5 +1,8 @@
 from sqlalchemy import create_engine,Column,Integer,String,CheckConstraint,Float
 from sqlalchemy.orm import sessionmaker,declarative_base
+import os
+
+os.makedirs("instance", exist_ok=True)
 
 
 # database connection setup
