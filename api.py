@@ -2,7 +2,7 @@ from fastapi import FastAPI,HTTPException,Depends
 from sqlalchemy.orm import sessionmaker,Session
 
 from pydantic import BaseModel,EmailStr,Field,computed_field,ConfigDict
-from typing import Optional,Literal
+from typing import Optional,Literal,List,Dict
 
 from model import *
 
@@ -22,12 +22,23 @@ class PatientCreate(BaseModel):
     @computed_field
     @property
     def bmi(self) ->float :
-        return (self.weight/(self.height**2))*10000
+        return round((self.weight/(self.height**2))*10000,2)
 
 
-class PatientResponse(PatientCreate):
-    id:int
-    
+
+class PatientResponse(BaseModel):
+    id: int
+    name: str
+    email: EmailStr
+    phone: str
+    age: int
+    gender: str
+    address: str
+    height: float
+    weight: float
+    medical_condition: Optional[str] = None
+    bmi: float
+
     model_config = ConfigDict(from_attributes=True)
 
 
@@ -102,6 +113,25 @@ def update_patient(patient_id:int,patient:PatientCreate,db:Session=Depends(get_d
 
 # 4)delete
 
+@app.delete('/api/delete/{patient_id}')
+def delete_patient(patient_id:int,db:Session=Depends(get_db)):
+    patient=db.query(User).filter(User.id==patient_id).first()
+
+    if not patient:
+        raise HTTPException(status_code=404,detail="Patient doesnot Exist")
+    
+    db.delete(patient)
+    db.commit()
+    return {"message":"Patient Deleted"}
 
 
+# 5) display all patients
 
+@app.get("/api/all_patients",response_model=List[PatientResponse])
+def all_patients(db:Session=Depends(get_db)):
+    patients=db.query(User).all()
+
+    if not patients:
+        raise HTTPException(status_code=404,detail="No Patient Exist in Record")
+
+    return (patients)
