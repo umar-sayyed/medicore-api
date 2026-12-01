@@ -7,7 +7,7 @@ from typing import Optional,Literal,List,Dict
 from model import *
 
 # pydantic models
-class PatientCreate(BaseModel):
+class Patient_Create(BaseModel):
 
     name:str=Field(...,min_length=2,max_length=100)
     email:EmailStr
@@ -26,7 +26,7 @@ class PatientCreate(BaseModel):
 
 
 
-class PatientResponse(BaseModel):
+class Patient_Response(BaseModel):
     id: int
     name: str
     email: EmailStr
@@ -42,6 +42,20 @@ class PatientResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+
+class Patient_Update(BaseModel):
+    name: Optional[str] = None
+    email: Optional[EmailStr] = None
+    phone: Optional[str] = None
+    age: Optional[int] = Field(default=None, gt=0)
+    gender: Optional[str] = None
+    address: Optional[str] = None
+    height: Optional[float] = Field(default=None, gt=0)
+    weight: Optional[float] = Field(default=None, gt=0)
+    medical_condition: Optional[str] = None
+
+
+
 # API_routes
 
 app=FastAPI(title="CRUD using FastAPI and sqlite ")
@@ -51,7 +65,7 @@ def home():
     return {"Message":"Performing CRUD Operations using FastAPI on sqlite Database using sqlalchemy"}
 
 # 1)read/retrive
-@app.get('/api/get_patient/{patient_id}',response_model=PatientResponse)
+@app.get('/api/get_patient/{patient_id}',response_model=Patient_Response)
 def get_patient(patient_id:int,db:Session=Depends(get_db)):
     user=(db.query(User).filter(User.id==patient_id).first())
 
@@ -60,8 +74,8 @@ def get_patient(patient_id:int,db:Session=Depends(get_db)):
     return user
 
 # 2)create
-@app.post('/api/add_patient',response_model=PatientResponse)
-def add_patient(patient:PatientCreate,db:Session=Depends(get_db)):
+@app.post('/api/add_patient',response_model=Patient_Response)
+def add_patient(patient:Patient_Create,db:Session=Depends(get_db)):
 
     if (db.query(User).filter(User.email==patient.email).first()):
         raise HTTPException(status_code=404,detail="User Already Exist")
@@ -76,7 +90,7 @@ def add_patient(patient:PatientCreate,db:Session=Depends(get_db)):
 # 3)update
 
 @app.put('/api/update/{patient_id}',status_code=200)
-def update_patient(patient_id:int,patient:PatientCreate,db:Session=Depends(get_db)):
+def update_patient(patient_id:int,patient:Patient_Create,db:Session=Depends(get_db)):
     user=db.query(User).filter(User.id==patient_id).first()
 
     if not user:
@@ -127,7 +141,7 @@ def delete_patient(patient_id:int,db:Session=Depends(get_db)):
 
 # 5) display all patients
 
-@app.get("/api/all_patients",response_model=List[PatientResponse])
+@app.get("/api/all_patients",response_model=List[Patient_Response])
 def all_patients(db:Session=Depends(get_db)):
     patients=db.query(User).all()
 
@@ -135,3 +149,27 @@ def all_patients(db:Session=Depends(get_db)):
         raise HTTPException(status_code=404,detail="No Patient Exist in Record")
 
     return (patients)
+
+
+# 6) patch --> update specific field only 
+
+@app.patch('/api/partial_update/{patient_id}',response_model=Patient_Response)
+def partial_update(patient_id:int,p:Patient_Update,db:Session=Depends(get_db)):
+    patient=db.query(User).filter(User.id==patient_id).first()
+
+    if not patient:
+        raise HTTPException(status_code=404,detail="Patient doesnot Exist")
+
+    update=p.model_dump(exclude_unset=True)
+
+    if any(field is None for field in update.values()):
+        raise HTTPException(status_code=422,detail="Patient Details cannot be null")
+
+
+    for key,value in update.items():
+        setattr(patient,key,value)
+
+    db.commit()
+    db.refresh(patient)
+
+    return patient
