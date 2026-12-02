@@ -56,12 +56,6 @@ On Windows PowerShell, activate it with `.venv\Scripts\Activate.ps1` instead.
 pip install -r requirements.txt
 ```
 
-If a requirements file has not been added yet, install the core dependencies:
-
-```bash
-pip install fastapi uvicorn sqlalchemy pydantic email-validator
-```
-
 ### 4. Run the application
 
 ```bash
