@@ -37,7 +37,7 @@ A RESTful patient management API built with FastAPI, SQLAlchemy, Pydantic and SQ
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/medicore-api.git
+git clone https://github.com/umar-sayyed/medicore-api.git
 cd medicore-api
 ```
 
