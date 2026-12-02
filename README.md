@@ -1,5 +1,13 @@
 # MediCore API
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)
+![Pydantic](https://img.shields.io/badge/Pydantic-E92063?style=for-the-badge&logo=pydantic&logoColor=white)
+![Uvicorn](https://img.shields.io/badge/Uvicorn-499848?style=for-the-badge&logo=uvicorn&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+
 A RESTful patient management API built with FastAPI, SQLAlchemy, Pydantic and SQLite. The project provides endpoints for managing patient records and demonstrates backend development, database integration and REST API design.
 
 ## Features
@@ -100,5 +108,9 @@ The API manages patient details such as names, ages, contact information, gender
 This is an educational backend project, not a production-ready medical records system. Use fictional patient data only. Never commit real patient information, database files, API keys or passwords to GitHub.
 
 ## Author
+
+**[Umar Sayyed](https://github.com/umar-sayyed)**
+
+[![GitHub](https://img.shields.io/badge/GitHub-umar--sayyed-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/umar-sayyed)
 
 Developed as a hands-on project to practice REST API development, database management and backend engineering with Python.
